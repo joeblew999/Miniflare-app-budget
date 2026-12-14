@@ -1,6 +1,19 @@
+# ── NodeWarden: written by `mise run vault:standardize` (nodewarden repo) ──
+# Miniflare-app-budget's secrets live in NodeWarden, the joeblew999 vault; only their names are here.
+#   provider "shared"  = folder "Shared"  (secrets several projects use)
+# Add or change a value: mise run vault:set NAME   (in the nodewarden repo)
+# Commands that need them get them through fnox: fnox exec -- <command>
+# ──────────────────────────────────────────────────────────────────────────
+
 # Secrets and environment variables for this project: names only, never real values.
 # Each person points these names at their own store (keychain, 1Password, age…) in
 # fnox.local.toml, which is gitignored. The CLI runs commands through `fnox exec`.
+
+[providers.shared]
+# Secrets several projects use: the "Shared" folder in NodeWarden.
+type    = "bitwarden"
+profile = "NodeWarden"
+folder  = "Shared"
 
 # Built-in provider for the dev-only default below. Add your real stores in fnox.local.toml.
 [providers.plain]
